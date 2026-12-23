@@ -161,7 +161,7 @@ export function App() {
     saveTheme(theme);
   }, [theme]);
 
-  // Cargar datos del usuario desde Neon PostgreSQL
+  // Cargar datos del usuario desde el servidor
   const hydrateFromCloud = useCallback(async () => {
     setSyncState("syncing");
     try {
@@ -218,7 +218,7 @@ export function App() {
         setApiWarning(
           err instanceof Error
             ? err.message
-            : "No se pudo conectar con la API de Neon."
+            : "No se pudo conectar con el servidor."
         );
       })
       .finally(() => {
@@ -236,7 +236,7 @@ export function App() {
   useEffect(() => saveHistory(history), [history]);
   useEffect(() => saveSoundAlert(soundAlert), [soundAlert]);
 
-  // Sincronizar cambios hacia Neon PostgreSQL (debounce 450ms)
+  // Sincronizar cambios hacia el servidor (debounce 450ms)
   useEffect(() => {
     if (!user || !cloudReady) return;
     if (skipNextCloudSaveRef.current) {
@@ -464,7 +464,7 @@ export function App() {
       <div className="min-h-screen bg-background text-foreground flex items-center justify-center">
         <div className="flex flex-col items-center gap-3 text-muted-foreground">
           <Loader2 className="size-6 animate-spin text-foreground" />
-          <p className="text-xs">Conectando con Neon...</p>
+          <p className="text-xs">Cargando tu cuenta...</p>
         </div>
       </div>
     );
@@ -584,7 +584,7 @@ export function App() {
           </div>
         </header>
 
-        {/* Barra de cuenta + estado de sincronización Neon */}
+        {/* Barra de cuenta + estado de sincronización */}
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border/80 bg-card px-3 py-2 text-xs">
           <div className="flex items-center gap-2 min-w-0">
             <User className="size-3.5 text-muted-foreground shrink-0" />
@@ -613,7 +613,7 @@ export function App() {
             ) : (
               <span className="inline-flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400">
                 <Cloud className="size-3" />
-                Neon
+                Sincronizado
               </span>
             )}
           </div>
@@ -907,7 +907,7 @@ export function App() {
         </Tabs>
 
         <footer className="text-center text-[11px] text-muted-foreground pt-2">
-          Sincronizado con Neon PostgreSQL · Zona horaria Ecuador (America/Guayaquil)
+          Sincronizado en la nube · Zona horaria Ecuador (America/Guayaquil)
         </footer>
       </div>
 

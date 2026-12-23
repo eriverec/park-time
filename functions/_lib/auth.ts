@@ -2,7 +2,7 @@ import { createRemoteJWKSet, jwtVerify } from "jose";
 import { getMaxRegisteredUsers, getSql, type Env } from "./env";
 
 export const JWT_COOKIE_NAME = "pt_jwt";
-export const NEON_SESSION_COOKIE_NAME = "pt_neon_session";
+export const NEON_SESSION_COOKIE_NAME = "pt_session";
 
 export interface AuthenticatedUser {
   id: string;

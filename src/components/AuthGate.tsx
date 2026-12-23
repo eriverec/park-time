@@ -192,7 +192,7 @@ export function AuthGate({
             {safeQuota.open
               ? `Quedan ${safeQuota.remaining} ${
                   safeQuota.remaining === 1 ? "cupo disponible" : "cupos disponibles"
-                } con sincronización en Neon PostgreSQL.`
+                } con sincronización en la nube.`
               : "Se alcanzó el límite de 20 usuarios registrados. Solo los usuarios existentes pueden iniciar sesión."}
           </p>
         </div>
@@ -307,7 +307,7 @@ export function AuthGate({
                     </p>
                     <p className="text-xs text-muted-foreground">
                       Esta instancia alcanzó el límite máximo de {safeQuota.limit}{" "}
-                      cuentas permitidas en Neon. Si ya tienes cuenta, usa la
+                      cuentas permitidas. Si ya tienes cuenta, usa la
                       pestaña Iniciar sesión.
                     </p>
                   </div>
@@ -405,7 +405,7 @@ export function AuthGate({
         </Card>
 
         <footer className="text-center text-[11px] text-muted-foreground">
-          Autenticado con Neon Auth · Base de datos Neon PostgreSQL · Ecuador (UTC-5)
+          ParkTime EC · Sincronizado en la nube · Ecuador (UTC-5)
         </footer>
       </div>
     </div>

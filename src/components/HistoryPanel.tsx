@@ -39,7 +39,7 @@ export function HistoryPanel({
               Historial de parqueos
             </CardTitle>
             <CardDescription className="mt-1">
-              Sincronizado con tu cuenta en Neon ({history.length}{" "}
+              Sincronizado con tu cuenta ({history.length}{" "}
               {history.length === 1 ? "registro" : "registros"}).
             </CardDescription>
           </div>
